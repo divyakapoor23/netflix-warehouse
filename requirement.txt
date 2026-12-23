@@ -1,0 +1,51 @@
+# Data manipulation
+pandas
+numpy
+pyarrow
+
+# API extraction and networking
+requests
+httpx
+tenacity
+
+# Environment variables and configuration
+python-dotenv
+pyyaml
+pydantic
+
+# Database connectivity
+sqlalchemy
+psycopg2-binary
+duckdb
+
+# File processing
+openpyxl
+
+# Data validation and quality
+pandera
+great-expectations
+
+# Entity resolution
+rapidfuzz
+
+# AWS integration
+boto3
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Jupyter development
+jupyterlab
+ipykernel
+
+# Logging and monitoring
+loguru
+
+# Testing
+pytest
+pytest-cov
+
+# Code quality
+ruff

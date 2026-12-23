@@ -1,0 +1,103 @@
+# ======================================
+# Environment variables and secrets
+# ======================================
+.env
+.env.*
+!.env.example
+environment.env
+*.pem
+*.key
+credentials.json
+
+# ======================================
+# Python and Conda environments
+# ======================================
+.venv/
+venv/
+env/
+.conda/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ======================================
+# Raw and generated datasets
+# ======================================
+data/raw/*
+data/processed/*
+data/curated/*
+
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/curated/.gitkeep
+
+# ======================================
+# Jupyter Notebook
+# ======================================
+.ipynb_checkpoints/
+
+# ======================================
+# Testing and code quality
+# ======================================
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ======================================
+# Logs and temporary files
+# ======================================
+logs/
+*.log
+*.tmp
+
+# ======================================
+# Machine learning artifacts
+# ======================================
+models/artifacts/
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+
+# ======================================
+# Database files
+# ======================================
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+
+# ======================================
+# dbt
+# ======================================
+target/
+dbt_packages/
+profiles.yml
+
+# ======================================
+# Apache Airflow
+# ======================================
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+
+# ======================================
+# Terraform and cloud infrastructure
+# ======================================
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+
+# ======================================
+# IDE and operating system
+# ======================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
