@@ -13,7 +13,7 @@ from tenacity import (
     wait_exponential,
     retry_if_exception
 )
-
+import time
 
 def is_retryable_error(exception):
         if isinstance(exception, (Timeout, ConnectionError)):
@@ -34,6 +34,10 @@ class TMDBClient:
         load_dotenv()
         self.access_token = os.getenv("TMDB_ACCESS_TOKEN")
         self.base_url = os.getenv("TMDB_BASE_URL")
+        
+        self.requests_per_second = 5
+        self.min_request_interval = 1 / self.requests_per_second
+        self.last_request_time = None
 
         if not self.access_token:
             raise ValueError("TMDB access token is missing")
@@ -57,19 +61,25 @@ class TMDBClient:
         url = f"{self.base_url.rstrip('/')}/{endpoint.lstrip('/')}"
 
         try:
-            response = requests.get(url, headers=self.headers, params=params, timeout=30)
+            self._rate_limit()
+            response = requests.get(
+                url,
+                headers=self.headers,
+                params=params,
+                timeout=30
+            )
             response.raise_for_status()
             return response.json()
         except Timeout as e:
             raise Timeout(
                 f"TMDB request timed out: {endpoint}"
             ) from e
-            
+
         except ConnectionError as e:
             raise ConnectionError(
                 f"Unable to connect to TMDB: {endpoint}"
-            ) from e 
-            
+            ) from e
+
         except HTTPError as e:
             status_code = (
                 e.response.status_code
@@ -81,13 +91,21 @@ class TMDBClient:
                 response=e.response,
                 request=e.request
             ) from e
+
         except JSONDecodeError as e:
             raise ValueError(
                 f"Invalid JSON response from TMDB: {endpoint}"
             ) from e
-            
-            
-    
+
+    def _rate_limit(self):
+        """Enforce the minimum interval between API requests."""
+        if self.last_request_time is not None:
+            elapsed = time.monotonic() - self.last_request_time
+            if elapsed < self.min_request_interval:
+                time.sleep(self.min_request_interval - elapsed)
+        self.last_request_time = time.monotonic()
+        
+   
     
     
     

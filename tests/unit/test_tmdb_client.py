@@ -97,3 +97,27 @@ def test_invalid_json(monkeypatch):
             client.get("movie/550")
         
         assert mock_get.call_count == 1
+        
+def test_rate_limiting(monkeypatch):
+    monkeypatch.setenv("TMDB_ACCESS_TOKEN", "test-token")
+    monkeypatch.setenv(
+        "TMDB_BASE_URL",
+        "https://api.themoviedb.org/3"
+    )
+
+    client = TMDBClient()
+
+    with patch("src.ingestion.tmdb.client.time") as mock_time:
+        mock_time.monotonic.side_effect = [
+            100.0,
+            100.05,
+            100.2
+        ]
+
+        client._rate_limit()
+        mock_time.sleep.assert_not_called()
+
+        client._rate_limit()
+        mock_time.sleep.assert_called_once()
+
+        assert mock_time.sleep.call_args.args[0] == pytest.approx(0.15)
